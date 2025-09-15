@@ -6,17 +6,11 @@
 
 name: Lint and Test
 
-on:
-  # Trigger the workflow on push to master or any pull request
-  push:
-  pull_request:
-    branches:
-      - main
-
+on: push
 jobs:
   lock_file:
     name: Lock File
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
@@ -25,7 +19,7 @@ jobs:
       - run: uv lock -P seamless_interaction
   lint_and_test:
     name: Linting & Testing
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     permissions:
       contents: read
     needs: [lock_file]
